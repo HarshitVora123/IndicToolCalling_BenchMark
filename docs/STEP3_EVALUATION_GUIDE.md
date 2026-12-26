@@ -79,3 +79,32 @@ python -m src.indic_benchmark.eval_runner --model qwen3:1.7b --base-url http://l
 # Reproducible shuffled 8-record pilot
 python -m src.indic_benchmark.eval_runner --model qwen3:1.7b --base-url http://localhost:11434/v1 --api-key ollama --shuffle --seed 42 --limit 8
 ```
+
+
+## Paired multi-model evaluation
+
+Use `src/indic_benchmark/multi_model_eval.py` to run two or more models over the exact same selected records. Each sample gets a fresh deterministic mock environment per model. The report contains per-model results, paired sample IDs, and slices by the dataset-authored interaction type, task category, difficulty, domain, language/script and code-mix label.
+
+1. Copy `configs/models.example.json` to `configs/models.local.json` and replace the second model's endpoint/model ID. Keep secrets out of JSON and Git.
+2. Set each referenced API-key environment variable. For the Ollama example in PowerShell:
+
+```powershell
+$env:OLLAMA_API_KEY = "ollama"
+$env:MODEL_TWO_API_KEY = "your-provider-key"
+```
+
+3. Run the complete test split for both models:
+
+```powershell
+python -m src.indic_benchmark.multi_model_eval --models-config configs/models.local.json --dataset data/splits/test.jsonl --output reports/multi_model_comparison.json
+```
+
+Optional filters: `--domain healthcare`, `--language hi`, `--script Latin`, and `--limit 4`. Do not use a limit for the full benchmark comparison. Use the same dataset path and filters for every model.
+
+The runner uses the existing multi-turn tool-result loop, so calls are executed and subsequent user turns retain conversation history within a sample. Model runs are sequential to avoid provider rate-limit and local GPU contention. Failures are retained per sample and reported separately; they are not treated as correct predictions.
+
+### Scenario coverage and interpretation
+
+The report groups performance using scenario labels already present in each dataset record. It does not invent missing scenario labels or claim that a scenario was tested if the selected split contains no examples. Before describing the benchmark as comprehensive, inspect the report's `scenario_breakdown` and confirm that every required category has non-zero samples.
+
+Important: this runner still evaluates tool traces, not complete task success. It does not yet execute the model's observed trace in an isolated environment and score `expected_outcome.final_state_assertions`; nor does it score whether a plain-text response was a correct clarification, a correct no-tool decision, or a correct final answer. It also does not calculate clarification precision/recall, token/cost metrics or confidence intervals. These are explicit next evaluation-engine tasks, not metrics to infer from trace accuracy.
