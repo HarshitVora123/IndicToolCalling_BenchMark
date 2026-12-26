@@ -1,0 +1,14 @@
+[
+  {
+    "name": "qwen3-1.7b-ollama",
+    "model": "qwen3:1.7b",
+    "base_url": "http://localhost:11434/v1",
+    "api_key_env": "OLLAMA_API_KEY"
+  },
+  {
+    "name": "model-two",
+    "model": "REPLACE_WITH_MODEL_ID",
+    "base_url": "https://YOUR_OPENAI_COMPATIBLE_ENDPOINT/v1",
+    "api_key_env": "MODEL_TWO_API_KEY"
+  }
+]
