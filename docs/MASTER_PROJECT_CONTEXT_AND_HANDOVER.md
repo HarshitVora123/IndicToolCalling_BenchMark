@@ -496,3 +496,99 @@ No actual LLM benchmark run has been performed: no API key or local inference en
 3. Install dependencies, start a Qwen3/vLLM endpoint or configure an approved hosted endpoint, then run a 3–5 sample smoke test.
 4. Add final-state assertion scoring and no-tool/clarification metrics before publishing model scores.
 5. Expand the task bank and held-out test set before claiming statistical generality.
+
+
+---
+
+# 2026-12-26 repository audit and Qwen3 evaluation update
+
+## Source-of-truth correction
+
+This section supersedes contradictory earlier checkpoint statements in this document, the README and the Step 3 guide. Earlier milestone entries are retained as historical records, not current status.
+
+## Repository audit snapshot
+
+- Public repository: `HarshitVora123/IndicToolCalling_BenchMark`, default branch `main`.
+- Audited snapshot: `a27c63a777fe1617c1d51808907ac4322b295bd2`.
+- Audited implementation areas: task bank, gold traces, multilingual draft records, grouped splits, dataset schema, Railways and Healthcare tool schemas/executors, evaluator, tests, reports, README, Step 3 guide and this handover.
+- Confirmed current artifacts: 40 canonical tasks (20 per domain), 40 executable English gold traces, 160 draft language records (40 each English-Latin, Hindi-Devanagari, Hindi-Latin/Hinglish, Marathi-Devanagari), 112/24/24 train/dev/test records (28/6/6 canonical groups), 15-test local result supplied by project owner, and a 40/40 gold execution report.
+- Native-language review remains incomplete: 160/160 records are `needs_native_review`; zero are approved. The dataset is not release-ready.
+- The repository audit found tracked `.venv`, Python cache and bytecode artifacts. Cleanup is planned on a separate branch; the local virtual environment must not be deleted from the user's machine.
+
+## Qwen3 1.7B evaluation evidence supplied by project owner
+
+The project owner supplied terminal output from a local Ollama OpenAI-compatible endpoint on 2026-12-26. These are user-supplied run results, not independently rerun in the GitHub audit environment.
+
+### One-record smoke run
+
+Command:
+
+```powershell
+python -m src.indic_benchmark.eval_runner --model qwen3:1.7b --base-url http://localhost:11434/v1 --api-key ollama --limit 1
+```
+
+Observed:
+- n=1; successful_requests=1
+- trace exact match=1.000
+- tool selection accuracy=1.000
+- argument exact accuracy=1.000
+- mean latency=62.924 seconds
+- slice: Railways / English
+- The first test record is `RA-004-en-native`: synthetic PNR status lookup.
+
+Interpretation: a successful one-record plumbing and tool-call smoke test, not a model-quality conclusion.
+
+### Full current test-split run
+
+Command:
+
+```powershell
+python -m src.indic_benchmark.eval_runner --model qwen3:1.7b --base-url http://localhost:11434/v1 --api-key ollama
+```
+
+Owner-supplied observed metrics (old evaluator version):
+
+| Slice | n | Trace exact match | Tool selection | Exact arguments |
+|---|---:|---:|---:|---:|
+| Overall | 24 | 58.33% | 83.33% | 67.71% |
+| Indian Railways | 12 | 66.67% | 100.00% | 83.33% |
+| Synthetic Healthcare | 12 | 50.00% | 66.67% | 52.08% |
+| English | 6 | 66.67% | 91.67% | 75.00% |
+| Hindi (Devanagari + Roman/Hinglish combined) | 12 | 58.33% | 83.33% | 68.75% |
+| Marathi | 6 | 50.00% | 75.00% | 58.33% |
+
+- 24/24 requests completed without a reported exception.
+- Mean latency: 104.196 seconds per sample.
+- Language aggregation merges Hindi Devanagari and Hindi Latin/Hinglish; the old report does not provide script-separated metrics.
+- These values were produced by the pre-hardening evaluator. Its no-tool scoring defect and successful-request-only macro aggregation mean these figures must be treated as provisional and not directly compared with scores from the corrected evaluator.
+- The 24 samples represent only six canonical task groups (six language variants per domain? No: 24 records total, six canonical groups overall, four language/script variants per group; 3 groups per domain). This is a very small test slice and is not statistically representative.
+- No domain × language cross-tab was present in the old run output.
+
+## Evaluator hardening work
+
+The follow-up branch `fix/evaluator-reporting-and-handover` is intended to:
+1. Fix correct no-tool scoring.
+2. Penalize missing and extra calls transparently.
+3. expose failed requests and failure rate instead of hiding them in successful-only averages.
+4. Add deterministic filters, optional seeded shuffle and sample-ID selection.
+5. Add domain × language reporting and latency percentiles.
+6. Record metric definitions, dataset, endpoint and sampling configuration in each report.
+
+Task-final-state assertions, semantic response quality, clarification precision/recall, token/cost accounting and confidence intervals remain separate planned work; do not claim they are implemented by this patch.
+
+## Current milestone status after audit
+
+- Step 1 — scope and architecture: frozen.
+- Step 2 — dataset generation: implementation and machine checks substantially present; native-speaker approval and release gate remain outstanding.
+- Step 3 — evaluation: harness exists and one smoke plus one 24-record exploratory run have been supplied; metric correction and broader evaluation remain outstanding.
+- Step 4 — integration/release: not started.
+
+## Next work plan
+
+1. Review and merge evaluator/reporting corrections only after regression tests pass.
+2. Re-run the same 24-record Qwen3 test split with the corrected evaluator and compare old/new metric definitions carefully.
+3. Add script-separated Hindi-Devanagari vs Hindi-Latin reporting and per-task-family slices.
+4. Implement final-state assertions and explicit response-mode scoring (tool call, clarify, no-tool, final answer).
+5. Obtain native-speaker review and record auditable approvals for all released language variants.
+6. Expand held-out canonical task groups before claiming statistical generality.
+7. Clean tracked environment/cache artifacts and reconcile package dependencies.
