@@ -1,4 +1,4 @@
-from indic_benchmark.eval_runner import score
+from src.indic_benchmark.eval_runner import score
 
 
 def test_exact_trace_scores_one():
