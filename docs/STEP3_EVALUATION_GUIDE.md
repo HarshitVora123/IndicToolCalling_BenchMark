@@ -49,3 +49,33 @@ Future required metrics before publication:
 - Current exact-argument scoring is strict equality; add normalized semantic matching only as a separately reported metric, never replace exact scoring.
 - Native-language review is still a hard release gate. Automated JSON/schema/alignment checks cannot certify naturalness or meaning.
 - The 40-task dataset is a prototype benchmark slice, not yet statistically representative of all Indic tool-use.
+
+
+## Actual local Qwen3 1.7B run (2026-12-26)
+
+The project owner has run the current test split through Ollama's OpenAI-compatible endpoint:
+
+```powershell
+python -m src.indic_benchmark.eval_runner --model qwen3:1.7b --base-url http://localhost:11434/v1 --api-key ollama
+```
+
+Owner-supplied old-run result: 24/24 requests completed; trace exact match 58.33%; tool selection accuracy 83.33%; exact argument accuracy 67.71%; mean latency 104.20 seconds. Railways: 12 samples, 66.67% trace match; Healthcare: 12 samples, 50.00%. English: 6 samples, 66.67%; Hindi combined across Devanagari and Roman/Hinglish: 12 samples, 58.33%; Marathi: 6 samples, 50.00%.
+
+A one-record smoke run on `RA-004-en-native` produced 100% on the three trace metrics at 62.92 seconds. Neither run is a publication-grade benchmark result: only 24 records/six canonical task groups are in the test split, native review is pending, and the old evaluator incorrectly scores correct no-tool cases as zero. Re-run using the hardened evaluator before comparing these numbers with future runs.
+
+## Updated reporting behaviour
+
+The hardened runner adds correct no-tool scoring, explicit missing/extra call counts, failure-rate reporting, deterministic filtering and optional seeded shuffling, domain × language cross-tabulation, latency percentiles, and metric/sampling metadata. It still does not score final-state invariants, natural-language answer quality, clarification precision/recall, token usage or inference cost. Those remain future requirements.
+
+Example filters:
+
+```powershell
+# One domain
+python -m src.indic_benchmark.eval_runner --model qwen3:1.7b --base-url http://localhost:11434/v1 --api-key ollama --domain healthcare
+
+# One language
+python -m src.indic_benchmark.eval_runner --model qwen3:1.7b --base-url http://localhost:11434/v1 --api-key ollama --language hi
+
+# Reproducible shuffled 8-record pilot
+python -m src.indic_benchmark.eval_runner --model qwen3:1.7b --base-url http://localhost:11434/v1 --api-key ollama --shuffle --seed 42 --limit 8
+```
