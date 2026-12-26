@@ -104,3 +104,8 @@ This repository has progressed beyond the original foundation scaffold:
 The evaluator now has explicit no-tool scoring, failure reporting, deterministic filters/shuffling, cross-tab metrics and latency percentiles. It does not yet score final-state invariants, answer quality, clarification precision/recall or token/cost metrics.
 
 For the current source of truth and exact limitations, read `docs/MASTER_PROJECT_CONTEXT_AND_HANDOVER.md`.
+
+
+### Multi-model evaluation
+
+A paired multi-model runner is available at `src/indic_benchmark/multi_model_eval.py`. See [Step 3 evaluation guide](docs/STEP3_EVALUATION_GUIDE.md) for endpoint configuration, environment variables, commands, scenario slices and current metric limitations.
