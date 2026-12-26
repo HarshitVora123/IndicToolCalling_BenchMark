@@ -1,0 +1,19 @@
+{
+  "json_schema_records": 160,
+  "multilingual_variant_groups": 40,
+  "variant_count_per_group": 4,
+  "gold_trace_cases": 40,
+  "gold_execution": "40/40 passed",
+  "split_leakage": false,
+  "split_groups": {
+    "train": 28,
+    "dev": 6,
+    "test": 6
+  },
+  "human_review": {
+    "approved": 0,
+    "pending": 160
+  },
+  "release_ready": false,
+  "blocker": "No native-speaker review evidence supplied. Machine validation cannot certify translations."
+}

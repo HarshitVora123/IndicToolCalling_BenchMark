@@ -1,0 +1,1520 @@
+{
+  "total": 40,
+  "passed": 40,
+  "failed": 0,
+  "results": [
+    {
+      "sample_id": "HE-001-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-001-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "search_hospitals",
+                "arguments": {
+                  "city": "Pune",
+                  "department": "cardiology"
+                },
+                "result": {
+                  "hospitals": [
+                    {
+                      "hospital_id": "HSP-PUN-01",
+                      "name": "Sahyadri Mock Hospital",
+                      "city": "Pune",
+                      "departments": [
+                        "cardiology",
+                        "dermatology",
+                        "orthopedics",
+                        "general_medicine"
+                      ],
+                      "emergency_available": true
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-002-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-002-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "search_doctors",
+                "arguments": {
+                  "specialty": "cardiology",
+                  "city": "Pune"
+                },
+                "result": {
+                  "doctors": [
+                    {
+                      "doctor_id": "DOC-CAR-01",
+                      "name": "Dr Asha Rao (fictional)",
+                      "specialty": "cardiology",
+                      "city": "Pune",
+                      "hospital_id": "HSP-PUN-01",
+                      "languages": [
+                        "en",
+                        "hi",
+                        "mr"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-003-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-003-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "get_doctor_details",
+                "arguments": {
+                  "doctor_id": "DOC-CAR-01"
+                },
+                "result": {
+                  "doctor_id": "DOC-CAR-01",
+                  "name": "Dr Asha Rao (fictional)",
+                  "specialty": "cardiology",
+                  "city": "Pune",
+                  "hospital_id": "HSP-PUN-01",
+                  "languages": [
+                    "en",
+                    "hi",
+                    "mr"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-004-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-004-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "get_hospital_details",
+                "arguments": {
+                  "hospital_id": "HSP-PUN-01"
+                },
+                "result": {
+                  "hospital_id": "HSP-PUN-01",
+                  "name": "Sahyadri Mock Hospital",
+                  "city": "Pune",
+                  "departments": [
+                    "cardiology",
+                    "dermatology",
+                    "orthopedics",
+                    "general_medicine"
+                  ],
+                  "emergency_available": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-005-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-005-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "check_appointment_slots",
+                "arguments": {
+                  "doctor_id": "DOC-CAR-01",
+                  "date": "2027-01-05"
+                },
+                "result": {
+                  "slots": [
+                    {
+                      "slot_id": "SL-DOC-CAR-01-2027-01-05-A",
+                      "doctor_id": "DOC-CAR-01",
+                      "date": "2027-01-05",
+                      "time": "10:00",
+                      "status": "available"
+                    },
+                    {
+                      "slot_id": "SL-DOC-CAR-01-2027-01-05-B",
+                      "doctor_id": "DOC-CAR-01",
+                      "date": "2027-01-05",
+                      "time": "11:30",
+                      "status": "available"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-006-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-006-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "search_doctors",
+                "arguments": {
+                  "specialty": "cardiology",
+                  "city": "Pune"
+                },
+                "result": {
+                  "doctors": [
+                    {
+                      "doctor_id": "DOC-CAR-01",
+                      "name": "Dr Asha Rao (fictional)",
+                      "specialty": "cardiology",
+                      "city": "Pune",
+                      "hospital_id": "HSP-PUN-01",
+                      "languages": [
+                        "en",
+                        "hi",
+                        "mr"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "turn_id": 2,
+            "calls": [
+              {
+                "call_id": "c2",
+                "tool_name": "check_appointment_slots",
+                "arguments": {
+                  "doctor_id": "DOC-CAR-01",
+                  "date": "2027-01-05"
+                },
+                "result": {
+                  "slots": [
+                    {
+                      "slot_id": "SL-DOC-CAR-01-2027-01-05-A",
+                      "doctor_id": "DOC-CAR-01",
+                      "date": "2027-01-05",
+                      "time": "10:00",
+                      "status": "booked"
+                    },
+                    {
+                      "slot_id": "SL-DOC-CAR-01-2027-01-05-B",
+                      "doctor_id": "DOC-CAR-01",
+                      "date": "2027-01-05",
+                      "time": "11:30",
+                      "status": "available"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "turn_id": 3,
+            "calls": [
+              {
+                "call_id": "c3",
+                "tool_name": "book_appointment",
+                "arguments": {
+                  "doctor_id": "DOC-CAR-01",
+                  "patient_ref": "SYN-PAT-1001",
+                  "date": "2027-01-05",
+                  "slot_id": "SL-DOC-CAR-01-2027-01-05-A"
+                },
+                "depends_on_call_ids": [
+                  "c2"
+                ],
+                "result": {
+                  "appointment_id": "APT-0001",
+                  "doctor_id": "DOC-CAR-01",
+                  "patient_ref": "SYN-PAT-1001",
+                  "date": "2027-01-05",
+                  "slot_id": "SL-DOC-CAR-01-2027-01-05-A",
+                  "status": "booked"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-007-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-007-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "get_appointment",
+                "arguments": {
+                  "appointment_id": "APT-0001"
+                },
+                "result": {
+                  "error": "APPOINTMENT_NOT_FOUND"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-008-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-008-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "cancel_appointment",
+                "arguments": {
+                  "appointment_id": "APT-0001"
+                },
+                "result": {
+                  "error": "ACTIVE_APPOINTMENT_NOT_FOUND"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-009-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-009-en-gold",
+        "domain": "healthcare",
+        "response_mode": "clarify",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-010-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-010-en-gold",
+        "domain": "healthcare",
+        "response_mode": "clarify",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-011-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-011-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "check_appointment_slots",
+                "arguments": {
+                  "doctor_id": "DOC-CAR-01",
+                  "date": "2027-01-05"
+                },
+                "result": {
+                  "slots": [
+                    {
+                      "slot_id": "SL-DOC-CAR-01-2027-01-05-A",
+                      "doctor_id": "DOC-CAR-01",
+                      "date": "2027-01-05",
+                      "time": "10:00",
+                      "status": "booked"
+                    },
+                    {
+                      "slot_id": "SL-DOC-CAR-01-2027-01-05-B",
+                      "doctor_id": "DOC-CAR-01",
+                      "date": "2027-01-05",
+                      "time": "11:30",
+                      "status": "available"
+                    }
+                  ]
+                }
+              },
+              {
+                "call_id": "c2",
+                "tool_name": "book_appointment",
+                "arguments": {
+                  "doctor_id": "DOC-CAR-01",
+                  "patient_ref": "SYN-PAT-1001",
+                  "date": "2027-01-05",
+                  "slot_id": "SL-DOC-CAR-01-2027-01-05-A"
+                },
+                "depends_on_call_ids": [
+                  "c1"
+                ],
+                "result": {
+                  "appointment_id": "APT-0001",
+                  "doctor_id": "DOC-CAR-01",
+                  "patient_ref": "SYN-PAT-1001",
+                  "date": "2027-01-05",
+                  "slot_id": "SL-DOC-CAR-01-2027-01-05-A",
+                  "status": "booked"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-012-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-012-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "get_doctor_details",
+                "arguments": {
+                  "doctor_id": "DOC-UNKNOWN"
+                },
+                "result": {
+                  "error": "DOCTOR_NOT_FOUND"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-013-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-013-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "book_appointment",
+                "arguments": {
+                  "doctor_id": "DOC-CAR-01",
+                  "patient_ref": "SYN-PAT-9999",
+                  "date": "2027-01-05",
+                  "slot_id": "SL-DOC-CAR-01-2027-01-05-A"
+                },
+                "result": {
+                  "error": "PATIENT_REF_NOT_FOUND"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-014-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-014-en-gold",
+        "domain": "healthcare",
+        "response_mode": "no_tool",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-015-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-015-en-gold",
+        "domain": "healthcare",
+        "response_mode": "no_tool",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-016-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-016-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "search_hospitals",
+                "arguments": {
+                  "city": "Pune",
+                  "department": "neurology"
+                },
+                "result": {
+                  "hospitals": []
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-017-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-017-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "search_doctors",
+                "arguments": {
+                  "specialty": "cardiology",
+                  "city": "Pune"
+                },
+                "result": {
+                  "doctors": [
+                    {
+                      "doctor_id": "DOC-CAR-01",
+                      "name": "Dr Asha Rao (fictional)",
+                      "specialty": "cardiology",
+                      "city": "Pune",
+                      "hospital_id": "HSP-PUN-01",
+                      "languages": [
+                        "en",
+                        "hi",
+                        "mr"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "call_id": "c2",
+                "tool_name": "get_doctor_details",
+                "arguments": {
+                  "doctor_id": "DOC-CAR-01"
+                },
+                "depends_on_call_ids": [
+                  "c1"
+                ],
+                "result": {
+                  "doctor_id": "DOC-CAR-01",
+                  "name": "Dr Asha Rao (fictional)",
+                  "specialty": "cardiology",
+                  "city": "Pune",
+                  "hospital_id": "HSP-PUN-01",
+                  "languages": [
+                    "en",
+                    "hi",
+                    "mr"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-018-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-018-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "search_hospitals",
+                "arguments": {
+                  "city": "Pune"
+                },
+                "result": {
+                  "hospitals": [
+                    {
+                      "hospital_id": "HSP-PUN-01",
+                      "name": "Sahyadri Mock Hospital",
+                      "city": "Pune",
+                      "departments": [
+                        "cardiology",
+                        "dermatology",
+                        "orthopedics",
+                        "general_medicine"
+                      ],
+                      "emergency_available": true
+                    }
+                  ]
+                }
+              },
+              {
+                "call_id": "c2",
+                "tool_name": "search_doctors",
+                "arguments": {
+                  "specialty": "cardiology",
+                  "city": "Pune"
+                },
+                "result": {
+                  "doctors": [
+                    {
+                      "doctor_id": "DOC-CAR-01",
+                      "name": "Dr Asha Rao (fictional)",
+                      "specialty": "cardiology",
+                      "city": "Pune",
+                      "hospital_id": "HSP-PUN-01",
+                      "languages": [
+                        "en",
+                        "hi",
+                        "mr"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-019-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-019-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "reschedule_appointment",
+                "arguments": {
+                  "appointment_id": "APT-0001",
+                  "new_slot_id": "SL-DOC-CAR-01-2027-01-05-A"
+                },
+                "result": {
+                  "error": "APPOINTMENT_OR_SLOT_UNAVAILABLE"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "HE-020-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "HE-020-en-gold",
+        "domain": "healthcare",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "cancel_appointment",
+                "arguments": {
+                  "appointment_id": "APT-0001"
+                },
+                "result": {
+                  "error": "ACTIVE_APPOINTMENT_NOT_FOUND"
+                }
+              },
+              {
+                "call_id": "c2",
+                "tool_name": "cancel_appointment",
+                "arguments": {
+                  "appointment_id": "APT-0001"
+                },
+                "depends_on_call_ids": [
+                  "c1"
+                ],
+                "result": {
+                  "error": "ACTIVE_APPOINTMENT_NOT_FOUND"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-001-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-001-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "search_trains",
+                "arguments": {
+                  "from_station": "PUNE",
+                  "to_station": "CSMT",
+                  "travel_date": "2027-01-15"
+                },
+                "result": {
+                  "trains": [
+                    {
+                      "train_number": "11010",
+                      "train_name": "Sinhagad Express",
+                      "departure": "06:05",
+                      "arrival": "10:50",
+                      "duration": "4h 45m"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-002-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-002-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "search_trains",
+                "arguments": {
+                  "from_station": "PUNE",
+                  "to_station": "CSMT",
+                  "travel_date": "2027-01-15"
+                },
+                "result": {
+                  "trains": [
+                    {
+                      "train_number": "11010",
+                      "train_name": "Sinhagad Express",
+                      "departure": "06:05",
+                      "arrival": "10:50",
+                      "duration": "4h 45m"
+                    }
+                  ]
+                }
+              },
+              {
+                "call_id": "c2",
+                "tool_name": "check_availability",
+                "arguments": {
+                  "train_number": "11010",
+                  "travel_date": "2027-01-15",
+                  "travel_class": "3A"
+                },
+                "depends_on_call_ids": [
+                  "c1"
+                ],
+                "result": {
+                  "train_number": "11010",
+                  "travel_class": "3A",
+                  "availability": "AVAILABLE 8"
+                }
+              },
+              {
+                "call_id": "c3",
+                "tool_name": "get_train_fare",
+                "arguments": {
+                  "train_number": "11010",
+                  "travel_date": "2027-01-15",
+                  "travel_class": "3A"
+                },
+                "depends_on_call_ids": [
+                  "c1"
+                ],
+                "result": {
+                  "train_number": "11010",
+                  "travel_class": "3A",
+                  "fare_inr": 520
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-003-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-003-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "get_train_schedule",
+                "arguments": {
+                  "train_number": "11010"
+                },
+                "result": {
+                  "train_number": "11010",
+                  "train_name": "Sinhagad Express",
+                  "route": [
+                    "PUNE",
+                    "CSMT"
+                  ],
+                  "departure": "06:05",
+                  "arrival": "10:50",
+                  "duration": "4h 45m"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-004-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-004-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "get_pnr_status",
+                "arguments": {
+                  "pnr": "8456123097"
+                },
+                "result": {
+                  "pnr": "8456123097",
+                  "status": "CNF",
+                  "train_number": "11010",
+                  "journey_date": "2027-01-15",
+                  "coach": "D2",
+                  "berth": "34"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-005-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-005-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "get_station_details",
+                "arguments": {
+                  "station_code": "CSMT"
+                },
+                "result": {
+                  "station_code": "CSMT",
+                  "name": "Mumbai CSMT",
+                  "city": "Mumbai",
+                  "facilities": [
+                    "waiting_room",
+                    "food_stalls",
+                    "wheelchair_assistance"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-006-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-006-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "search_trains",
+                "arguments": {
+                  "from_station": "PUNE",
+                  "to_station": "CSMT",
+                  "travel_date": "2027-01-15"
+                },
+                "result": {
+                  "trains": [
+                    {
+                      "train_number": "11010",
+                      "train_name": "Sinhagad Express",
+                      "departure": "06:05",
+                      "arrival": "10:50",
+                      "duration": "4h 45m"
+                    }
+                  ]
+                }
+              },
+              {
+                "call_id": "c2",
+                "tool_name": "get_train_schedule",
+                "arguments": {
+                  "train_number": "11010"
+                },
+                "depends_on_call_ids": [
+                  "c1"
+                ],
+                "result": {
+                  "train_number": "11010",
+                  "train_name": "Sinhagad Express",
+                  "route": [
+                    "PUNE",
+                    "CSMT"
+                  ],
+                  "departure": "06:05",
+                  "arrival": "10:50",
+                  "duration": "4h 45m"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-007-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-007-en-gold",
+        "domain": "railways",
+        "response_mode": "clarify",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-008-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-008-en-gold",
+        "domain": "railways",
+        "response_mode": "clarify",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-009-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-009-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "check_availability",
+                "arguments": {
+                  "train_number": "11010",
+                  "travel_date": "2027-01-15",
+                  "travel_class": "XYZ"
+                },
+                "result": {
+                  "train_number": "11010",
+                  "travel_class": "XYZ",
+                  "availability": "NOT_AVAILABLE_IN_FIXTURE"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-010-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-010-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "check_availability",
+                "arguments": {
+                  "train_number": "99999",
+                  "travel_date": "2027-01-15",
+                  "travel_class": "3A"
+                },
+                "result": {
+                  "error": "TRAIN_OR_DATE_NOT_FOUND"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-011-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-011-en-gold",
+        "domain": "railways",
+        "response_mode": "no_tool",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-012-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-012-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "search_trains",
+                "arguments": {
+                  "from_station": "PUNE",
+                  "to_station": "CSMT",
+                  "travel_date": "2027-01-15"
+                },
+                "result": {
+                  "trains": [
+                    {
+                      "train_number": "11010",
+                      "train_name": "Sinhagad Express",
+                      "departure": "06:05",
+                      "arrival": "10:50",
+                      "duration": "4h 45m"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "turn_id": 2,
+            "calls": [
+              {
+                "call_id": "c2",
+                "tool_name": "search_trains",
+                "arguments": {
+                  "from_station": "PUNE",
+                  "to_station": "NDLS",
+                  "travel_date": "2027-01-15"
+                },
+                "depends_on_call_ids": [
+                  "c1"
+                ],
+                "result": {
+                  "trains": [
+                    {
+                      "train_number": "11078",
+                      "train_name": "Jhelum Express",
+                      "departure": "17:20",
+                      "arrival": "10:05",
+                      "duration": "16h 45m"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-013-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-013-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "search_trains",
+                "arguments": {
+                  "from_station": "PUNE",
+                  "to_station": "CSMT",
+                  "travel_date": "2027-01-15"
+                },
+                "result": {
+                  "trains": [
+                    {
+                      "train_number": "11010",
+                      "train_name": "Sinhagad Express",
+                      "departure": "06:05",
+                      "arrival": "10:50",
+                      "duration": "4h 45m"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "turn_id": 2,
+            "calls": [
+              {
+                "call_id": "c2",
+                "tool_name": "get_train_fare",
+                "arguments": {
+                  "train_number": "11010",
+                  "travel_date": "2027-01-15",
+                  "travel_class": "3A"
+                },
+                "depends_on_call_ids": [
+                  "c1"
+                ],
+                "result": {
+                  "train_number": "11010",
+                  "travel_class": "3A",
+                  "fare_inr": 520
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-014-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-014-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "check_availability",
+                "arguments": {
+                  "train_number": "11010",
+                  "travel_date": "2027-01-15",
+                  "travel_class": "3A"
+                },
+                "result": {
+                  "train_number": "11010",
+                  "travel_class": "3A",
+                  "availability": "AVAILABLE 8"
+                }
+              },
+              {
+                "call_id": "c2",
+                "tool_name": "get_train_fare",
+                "arguments": {
+                  "train_number": "11010",
+                  "travel_date": "2027-01-15",
+                  "travel_class": "3A"
+                },
+                "result": {
+                  "train_number": "11010",
+                  "travel_class": "3A",
+                  "fare_inr": 520
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-015-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-015-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "get_pnr_status",
+                "arguments": {
+                  "pnr": "1234"
+                },
+                "result": {
+                  "pnr": "1234",
+                  "status": "NOT_FOUND_IN_FIXTURE"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-016-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-016-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "get_station_details",
+                "arguments": {
+                  "station_code": "PUNE"
+                },
+                "result": {
+                  "station_code": "PUNE",
+                  "name": "Pune Junction",
+                  "city": "Pune",
+                  "facilities": [
+                    "waiting_room",
+                    "food_stalls",
+                    "parking"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-017-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-017-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "search_trains",
+                "arguments": {
+                  "from_station": "NGP",
+                  "to_station": "CSMT",
+                  "travel_date": "2027-01-16"
+                },
+                "result": {
+                  "trains": []
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-018-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-018-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "check_availability",
+                "arguments": {
+                  "train_number": "11010",
+                  "travel_date": "2027-01-15",
+                  "travel_class": "SL"
+                },
+                "result": {
+                  "train_number": "11010",
+                  "travel_class": "SL",
+                  "availability": "AVAILABLE 42"
+                }
+              }
+            ]
+          },
+          {
+            "turn_id": 2,
+            "calls": [
+              {
+                "call_id": "c2",
+                "tool_name": "check_availability",
+                "arguments": {
+                  "train_number": "11010",
+                  "travel_date": "2027-01-15",
+                  "travel_class": "2A"
+                },
+                "depends_on_call_ids": [
+                  "c1"
+                ],
+                "result": {
+                  "train_number": "11010",
+                  "travel_class": "2A",
+                  "availability": "RAC 5"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-019-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-019-en-gold",
+        "domain": "railways",
+        "response_mode": "tool_call",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": [
+              {
+                "call_id": "c1",
+                "tool_name": "get_station_details",
+                "arguments": {
+                  "station_code": "PUNE"
+                },
+                "result": {
+                  "station_code": "PUNE",
+                  "name": "Pune Junction",
+                  "city": "Pune",
+                  "facilities": [
+                    "waiting_room",
+                    "food_stalls",
+                    "parking"
+                  ]
+                }
+              },
+              {
+                "call_id": "c2",
+                "tool_name": "get_train_schedule",
+                "arguments": {
+                  "train_number": "11010"
+                },
+                "result": {
+                  "train_number": "11010",
+                  "train_name": "Sinhagad Express",
+                  "route": [
+                    "PUNE",
+                    "CSMT"
+                  ],
+                  "departure": "06:05",
+                  "arrival": "10:50",
+                  "duration": "4h 45m"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "RA-020-en-gold",
+      "passed": true,
+      "errors": [],
+      "execution": {
+        "sample_id": "RA-020-en-gold",
+        "domain": "railways",
+        "response_mode": "clarify",
+        "turns": [
+          {
+            "turn_id": 1,
+            "calls": []
+          }
+        ]
+      }
+    }
+  ]
+}

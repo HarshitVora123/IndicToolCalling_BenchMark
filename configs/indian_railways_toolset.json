@@ -1,0 +1,8 @@
+{
+  "toolset_id": "indian_railways_v1",
+  "domain": "indian_railways",
+  "schema_format": "openai_function_tools",
+  "tools_file": "../../schemas/railways_tools.openai.json",
+  "execution_mode": "deterministic_mock",
+  "version": "1.0.0"
+}

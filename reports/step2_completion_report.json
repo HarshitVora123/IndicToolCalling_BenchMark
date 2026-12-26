@@ -1,0 +1,22 @@
+{
+  "dataset_version": "0.3.0",
+  "canonical_tasks": 40,
+  "gold_traces": 40,
+  "gold_trace_coverage": 1.0,
+  "by_domain": {
+    "healthcare": 20,
+    "railways": 20
+  },
+  "by_response_mode": {
+    "tool_call": 32,
+    "clarify": 5,
+    "no_tool": 3
+  },
+  "all_gold_traces_executed": true,
+  "language_review_status": "pending_native_speaker_review",
+  "notes": [
+    "All 40 canonical tasks have one executable English gold trace.",
+    "Hindi, Romanized/code-mixed Hindi and Marathi variants remain review-queue items; no translation is represented as native-speaker approved.",
+    "Mock data is synthetic; no live rail or healthcare service is contacted."
+  ]
+}

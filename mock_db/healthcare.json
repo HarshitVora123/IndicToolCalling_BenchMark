@@ -1,0 +1,141 @@
+{
+  "_metadata": {
+    "synthetic": true,
+    "version": "1.0.0",
+    "warning": "Entirely fictional benchmark data; no real patient or provider data."
+  },
+  "hospitals": [
+    {
+      "hospital_id": "HSP-PUN-01",
+      "name": "Sahyadri Mock Hospital",
+      "city": "Pune",
+      "departments": [
+        "cardiology",
+        "dermatology",
+        "orthopedics",
+        "general_medicine"
+      ],
+      "emergency_available": true
+    },
+    {
+      "hospital_id": "HSP-MUM-01",
+      "name": "Harbour Mock Medical Centre",
+      "city": "Mumbai",
+      "departments": [
+        "cardiology",
+        "neurology",
+        "general_medicine"
+      ],
+      "emergency_available": true
+    },
+    {
+      "hospital_id": "HSP-NGP-01",
+      "name": "Vidarbha Mock Hospital",
+      "city": "Nagpur",
+      "departments": [
+        "orthopedics",
+        "pediatrics",
+        "general_medicine"
+      ],
+      "emergency_available": false
+    }
+  ],
+  "doctors": [
+    {
+      "doctor_id": "DOC-CAR-01",
+      "name": "Dr Asha Rao (fictional)",
+      "specialty": "cardiology",
+      "city": "Pune",
+      "hospital_id": "HSP-PUN-01",
+      "languages": [
+        "en",
+        "hi",
+        "mr"
+      ]
+    },
+    {
+      "doctor_id": "DOC-DER-01",
+      "name": "Dr Neel Shah (fictional)",
+      "specialty": "dermatology",
+      "city": "Pune",
+      "hospital_id": "HSP-PUN-01",
+      "languages": [
+        "en",
+        "hi"
+      ]
+    },
+    {
+      "doctor_id": "DOC-ORT-01",
+      "name": "Dr Kavita Patil (fictional)",
+      "specialty": "orthopedics",
+      "city": "Nagpur",
+      "hospital_id": "HSP-NGP-01",
+      "languages": [
+        "en",
+        "mr"
+      ]
+    },
+    {
+      "doctor_id": "DOC-NEU-01",
+      "name": "Dr Imran Khan (fictional)",
+      "specialty": "neurology",
+      "city": "Mumbai",
+      "hospital_id": "HSP-MUM-01",
+      "languages": [
+        "en",
+        "hi",
+        "mr"
+      ]
+    }
+  ],
+  "patients": [
+    {
+      "patient_ref": "SYN-PAT-1001",
+      "display_name": "Fictional Patient A",
+      "preferred_language": "mr"
+    },
+    {
+      "patient_ref": "SYN-PAT-1002",
+      "display_name": "Fictional Patient B",
+      "preferred_language": "hi"
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "SL-DOC-CAR-01-2027-01-05-A",
+      "doctor_id": "DOC-CAR-01",
+      "date": "2027-01-05",
+      "time": "10:00",
+      "status": "available"
+    },
+    {
+      "slot_id": "SL-DOC-CAR-01-2027-01-05-B",
+      "doctor_id": "DOC-CAR-01",
+      "date": "2027-01-05",
+      "time": "11:30",
+      "status": "available"
+    },
+    {
+      "slot_id": "SL-DOC-DER-01-2027-01-05-A",
+      "doctor_id": "DOC-DER-01",
+      "date": "2027-01-05",
+      "time": "14:00",
+      "status": "available"
+    },
+    {
+      "slot_id": "SL-DOC-ORT-01-2027-01-06-A",
+      "doctor_id": "DOC-ORT-01",
+      "date": "2027-01-06",
+      "time": "09:30",
+      "status": "available"
+    },
+    {
+      "slot_id": "SL-DOC-NEU-01-2027-01-07-A",
+      "doctor_id": "DOC-NEU-01",
+      "date": "2027-01-07",
+      "time": "16:00",
+      "status": "available"
+    }
+  ],
+  "appointments": []
+}

@@ -1,0 +1,52 @@
+{
+  "model": "qwen3:1.7b",
+  "n": 1,
+  "successful_requests": 1,
+  "trace_exact_match": 1.0,
+  "tool_selection_accuracy": 1.0,
+  "argument_exact_accuracy": 1.0,
+  "mean_latency_seconds": 62.923862499999814,
+  "by_domain": {
+    "indian_railways": {
+      "n": 1,
+      "trace_exact_match": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "argument_exact_accuracy": 1.0
+    }
+  },
+  "by_language": {
+    "en": {
+      "n": 1,
+      "trace_exact_match": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "argument_exact_accuracy": 1.0
+    }
+  },
+  "rows": [
+    {
+      "sample_id": "RA-004-en-native",
+      "canonical_task_id": "RA-004",
+      "domain": "indian_railways",
+      "language": "en",
+      "script": "Latin",
+      "latency_seconds": 62.923862499999814,
+      "metrics": {
+        "tool_selection_accuracy": 1.0,
+        "argument_exact_accuracy": 1.0,
+        "trace_exact_match": 1,
+        "expected_calls": 1,
+        "observed_calls": 1
+      },
+      "observed_trace": [
+        {
+          "turn_id": 1,
+          "tool_name": "get_pnr_status",
+          "arguments": {
+            "pnr": "8456123097"
+          }
+        }
+      ],
+      "status": "ok"
+    }
+  ]
+}

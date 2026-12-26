@@ -1,0 +1,8 @@
+{
+  "toolset_id": "healthcare_v1",
+  "domain": "healthcare",
+  "schema_format": "openai_function_tools",
+  "tools_file": "../../schemas/healthcare_tools.openai.json",
+  "execution_mode": "deterministic_mock",
+  "version": "1.0.0"
+}

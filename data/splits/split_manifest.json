@@ -1,0 +1,19 @@
+{
+  "seed": 20261226,
+  "grouping_key": "canonical_task_id",
+  "counts": {
+    "train": {
+      "records": 112,
+      "canonical_tasks": 28
+    },
+    "dev": {
+      "records": 24,
+      "canonical_tasks": 6
+    },
+    "test": {
+      "records": 24,
+      "canonical_tasks": 6
+    }
+  },
+  "warning": "Variants from one canonical task never cross splits; human review remains required."
+}

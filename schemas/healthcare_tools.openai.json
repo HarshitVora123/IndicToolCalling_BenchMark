@@ -1,0 +1,216 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "search_hospitals",
+      "description": "Search fictional hospitals by city and optional department.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City name or canonical city ID."
+          },
+          "department": {
+            "type": "string",
+            "description": "Optional clinical department."
+          }
+        },
+        "required": [
+          "city"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_hospital_details",
+      "description": "Retrieve details for a fictional hospital.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "hospital_id": {
+            "type": "string",
+            "description": "Canonical hospital identifier."
+          }
+        },
+        "required": [
+          "hospital_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "search_doctors",
+      "description": "Search fictional doctors by specialty and city.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "specialty": {
+            "type": "string",
+            "description": "Specialty such as cardiology or dermatology."
+          },
+          "city": {
+            "type": "string",
+            "description": "City name or canonical city ID."
+          }
+        },
+        "required": [
+          "specialty",
+          "city"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_doctor_details",
+      "description": "Retrieve a fictional doctor profile.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "doctor_id": {
+            "type": "string",
+            "description": "Canonical doctor identifier."
+          }
+        },
+        "required": [
+          "doctor_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "check_appointment_slots",
+      "description": "Check available mock appointment slots.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "doctor_id": {
+            "type": "string",
+            "description": "Canonical doctor identifier."
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "doctor_id",
+          "date"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "book_appointment",
+      "description": "Book a fictional appointment in the mock environment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "doctor_id": {
+            "type": "string",
+            "description": "Canonical doctor identifier."
+          },
+          "patient_ref": {
+            "type": "string",
+            "description": "Synthetic patient reference, never a real identifier."
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "slot_id": {
+            "type": "string",
+            "description": "Slot identifier returned by check_appointment_slots."
+          }
+        },
+        "required": [
+          "doctor_id",
+          "patient_ref",
+          "date",
+          "slot_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "reschedule_appointment",
+      "description": "Reschedule a previously created mock appointment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "appointment_id": {
+            "type": "string",
+            "description": "Mock appointment identifier."
+          },
+          "new_slot_id": {
+            "type": "string",
+            "description": "Available replacement slot identifier."
+          }
+        },
+        "required": [
+          "appointment_id",
+          "new_slot_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "cancel_appointment",
+      "description": "Cancel a previously created mock appointment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "appointment_id": {
+            "type": "string",
+            "description": "Mock appointment identifier."
+          }
+        },
+        "required": [
+          "appointment_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_appointment",
+      "description": "Retrieve a fictional appointment by identifier.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "appointment_id": {
+            "type": "string",
+            "description": "Mock appointment identifier."
+          }
+        },
+        "required": [
+          "appointment_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

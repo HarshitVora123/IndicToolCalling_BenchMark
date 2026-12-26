@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Indic Indian Railways Tool Calling Benchmark Record",
+  "type": "object",
+  "required": [
+    "sample_id",
+    "task_id",
+    "domain",
+    "language",
+    "interaction_type",
+    "user_queries",
+    "toolset_name",
+    "expected_tool_calls",
+    "expected_result"
+  ],
+  "properties": {
+    "sample_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "domain": {
+      "const": "indian_railways"
+    },
+    "language": {
+      "enum": [
+        "en",
+        "hi",
+        "mr"
+      ]
+    },
+    "script": {
+      "enum": [
+        "Latin",
+        "Devanagari"
+      ]
+    },
+    "interaction_type": {
+      "enum": [
+        "single_turn",
+        "multi_turn"
+      ]
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "intent": {
+      "type": "string"
+    },
+    "user_queries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "toolset_name": {
+      "type": "string"
+    },
+    "expected_tool_calls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tool",
+          "arguments"
+        ],
+        "properties": {
+          "turn": {
+            "type": "integer"
+          },
+          "tool": {
+            "type": "string"
+          },
+          "arguments": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "expected_result": {
+      "type": "object"
+    },
+    "ground_truth_status": {
+      "type": "string"
+    },
+    "validation_status": {
+      "type": "string"
+    }
+  }
+}

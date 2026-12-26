@@ -1,0 +1,9 @@
+{
+  "records": 160,
+  "review_status_counts": {
+    "needs_native_review": 160
+  },
+  "machine_checks": "available via validate_dataset.py and validate_multilingual.py",
+  "release_ready": false,
+  "blocking_reason": "Native-speaker approval is required; machine checks cannot certify naturalness or semantic equivalence."
+}

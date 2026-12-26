@@ -1,0 +1,52 @@
+{
+  "step2": {
+    "canonical_tasks": 40,
+    "gold_traces": 40,
+    "multilingual_draft_records": 160,
+    "language_script_counts": {
+      "en-Latin": 40,
+      "hi-Devanagari": 40,
+      "hi-Latin-hi_en": 40,
+      "mr-Devanagari": 40
+    },
+    "split_counts": {
+      "train": {
+        "records": 112,
+        "canonical_tasks": 28
+      },
+      "dev": {
+        "records": 24,
+        "canonical_tasks": 6
+      },
+      "test": {
+        "records": 24,
+        "canonical_tasks": 6
+      }
+    },
+    "review_status_counts": {
+      "needs_native_review": 160
+    },
+    "native_review_complete": false,
+    "release_ready": false,
+    "blocker": "Native speaker review and approval of all language/script variants remains required."
+  },
+  "step3": {
+    "runner": "src/indic_benchmark/eval_runner.py",
+    "provider": "OpenAI-compatible Chat Completions tool calling",
+    "metrics": [
+      "tool_selection_accuracy",
+      "argument_exact_accuracy",
+      "trace_exact_match",
+      "latency",
+      "domain_breakdown",
+      "language_breakdown"
+    ],
+    "model_runs_completed": false,
+    "blocker": "No API key or local inference endpoint configured in this environment."
+  },
+  "tests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "honesty_note": "The harness code and tests are implemented, but no actual model scores are claimed. The runner's task-final-state scoring and provider integration need a live smoke run before Step 3 can be called fully validated."
+}

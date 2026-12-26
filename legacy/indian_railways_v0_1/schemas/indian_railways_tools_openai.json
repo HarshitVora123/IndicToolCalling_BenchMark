@@ -1,0 +1,160 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "search_trains",
+      "description": "Find trains between two stations on a travel date. Use canonical station codes in arguments.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "from_station": {
+            "type": "string",
+            "description": "Origin station code, e.g. PUNE"
+          },
+          "to_station": {
+            "type": "string",
+            "description": "Destination station code, e.g. CSMT"
+          },
+          "travel_date": {
+            "type": "string",
+            "description": "Travel date in YYYY-MM-DD format"
+          }
+        },
+        "required": [
+          "from_station",
+          "to_station",
+          "travel_date"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "check_availability",
+      "description": "Check seat availability for a train, travel date and class.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "train_number": {
+            "type": "string"
+          },
+          "travel_date": {
+            "type": "string"
+          },
+          "travel_class": {
+            "type": "string",
+            "enum": [
+              "SL",
+              "3A",
+              "2A",
+              "1A",
+              "CC",
+              "2S"
+            ]
+          }
+        },
+        "required": [
+          "train_number",
+          "travel_date",
+          "travel_class"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_train_fare",
+      "description": "Get the mock fare for a train, travel date and class.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "train_number": {
+            "type": "string"
+          },
+          "travel_date": {
+            "type": "string"
+          },
+          "travel_class": {
+            "type": "string",
+            "enum": [
+              "SL",
+              "3A",
+              "2A",
+              "1A",
+              "CC",
+              "2S"
+            ]
+          }
+        },
+        "required": [
+          "train_number",
+          "travel_date",
+          "travel_class"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_pnr_status",
+      "description": "Retrieve the status for a synthetically generated PNR.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pnr": {
+            "type": "string",
+            "pattern": "^[0-9]{10}$"
+          }
+        },
+        "required": [
+          "pnr"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_station_details",
+      "description": "Get station name, code, city and selected facilities using a canonical station code.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "station_code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "station_code"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_train_schedule",
+      "description": "Get a train's route and scheduled arrival/departure times.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "train_number": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "train_number"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]
